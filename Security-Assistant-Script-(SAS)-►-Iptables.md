@@ -1,24 +1,32 @@
-Here is presented the script [**`security-assistant.bash`**][2]. It could help you with the handling of the malicious IP addresses. The script has two modes.
+This is the main part of the current project. Currently only bash version is available.
 
-- **Automatic mode** - when an external program, as `mod_evasive` or `mod_security`, etc., provides a malicious IP address. In this case, the syntax that invokes the script, should be:
+## Bash version of the script
 
-    ````bash
-    security-assistant.bash <ip-address> Guardian
-    security-assistant.bash <ip-address> ModSecurity
-    security-assistant.bash <ip-address> ModEvasive
-    ````
+Here is presented the script [**`security-assistant.bash`**][2]. It could help you with the handling of the malicious IP addresses. Let's say the script has two modes.
 
-  In this mode the script provides **two action stages** and for every action it  will **send an email** to the administrator(s).
+### Automatic mode
 
-  - First stage: for the first few 'transgressions' the source `$IP` will be **banned for a period of time** equal to the value of `$BAN_TIME`. This mode uses the command `at`.
+When an external program, as `mod_evasive` or `mod_security`, etc., provides a malicious IP address. In this case, the syntax that invokes the script, should be:
 
-  - Second stage: when the number of the transgressions from certain `$IP` becomes equal to the value of `$LIMIT`, this IP address will be **banned permanently**.
+  ````bash
+  security-assistant.bash <ip-address> Guardian
+  security-assistant.bash <ip-address> ModSecurity
+  security-assistant.bash <ip-address> ModEvasive
+  ````
 
-- **Manual mode** - it has three options:
+In this mode the script provides **two action stages** and for every action it  will **send an email** to the administrator(s).
+
+ - First stage: for the first few **'transgressions'** the source *`$IP`* will be **banned for a period of time** equal to the value of `$BAN_TIME`. This mode uses the command `at`.
+
+ - Second stage: when the number of the transgressions from certain `$IP` becomes equal to the value of `$LIMIT`, this IP address will be **banned permanently**.
+
+### Manual mode
+
+This mode accept the following options:
 
   - `security-assistant.bash <ip-address>` **`--DROP "notes"`** - creates an entry into the file `/var/www-security/iptables-DROP.list` and generates a rule as:
 
-        iptables -A GUARDIAN -s <ip-address> -j DROP
+    iptables -A GUARDIAN -s <ip-address> -j DROP
 
   - `security-assistant.bash <ip-address>` **`--ACCEPT "notes"`** - creates only an entry into the file `/var/www-security/iptables-ACCEPT.list`.
 
