@@ -75,3 +75,11 @@ The script uses `iptables-save.sh` and the `iptables` chain `GUARDIAN`, explaine
 ### References
 
 - [The source of the main idea of this script][7] | [Simple Denial of Service][8]
+
+  [2]: https://github.com/pa4080/security-assistant/blob/master/security-assistant.bash
+  [3]: https://stackoverflow.com/a/39248018/6543935
+  [4]: https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-postfix-on-ubuntu-16-04
+  [5]: https://help.ubuntu.com/lts/serverguide/postfix.html
+  [6]: http://manpages.ubuntu.com/manpages/xenial/man1/at.1posix.html
+  [7]: https://serverfault.com/a/588334/364207
+  [8]: https://flodesign.co.uk/blog/simple-dos-mitigation-using-mod-evasive/
